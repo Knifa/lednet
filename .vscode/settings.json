@@ -1,0 +1,4 @@
+{
+    "cmake.sourceDirectory": "/home/dan/Workspace/lednet/lednet_firmware",
+    "idf.pythonInstallPath": "/usr/bin/python"
+}
