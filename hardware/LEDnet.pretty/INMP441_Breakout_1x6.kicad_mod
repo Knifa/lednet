@@ -1,4 +1,4 @@
-(footprint "INMP441_Breakout"
+(footprint "INMP441_Breakout_1x6"
 	(version 20241229)
 	(generator "pcbnew")
 	(generator_version "9.0")
@@ -15,7 +15,7 @@
 			)
 		)
 	)
-	(property "Value" "INMP441_Breakout"
+	(property "Value" "INMP441_Breakout_1x6"
 		(at 5 3.5 0)
 		(unlocked yes)
 		(layer "F.Fab")
