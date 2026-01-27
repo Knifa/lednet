@@ -1872,13 +1872,25 @@
 		)
 	)
 	(junction
+		(at 106.68 48.26)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "11d2a7af-4523-45fa-8886-393454b4320e")
+	)
+	(junction
 		(at 82.55 48.26)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "12a50d6d-b1f7-49a0-8b59-60e2086de661")
 	)
 	(junction
-		(at 110.49 48.26)
+		(at 106.68 76.2)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1c3e0c32-1c9d-4e90-bfc5-38d53f1985d4")
+	)
+	(junction
+		(at 124.46 48.26)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "3c4f9c9b-5fd4-4e06-8af9-343cf0263ce0")
@@ -1902,10 +1914,10 @@
 		(uuid "69c93185-7855-4a86-8323-3d06f3d9587f")
 	)
 	(junction
-		(at 90.17 48.26)
+		(at 87.63 48.26)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "6b27ed8a-0766-4d72-800a-09f146455114")
+		(uuid "91564854-497f-4f84-bbd7-e1b592ff2603")
 	)
 	(junction
 		(at 109.22 97.79)
@@ -1914,10 +1926,10 @@
 		(uuid "960e14ec-ad0a-4728-ad3a-dbe5f8b2ce13")
 	)
 	(junction
-		(at 90.17 76.2)
+		(at 87.63 76.2)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "df5f9c96-94c5-4bef-a0f5-ad6d5e66a705")
+		(uuid "dd57d3de-57f1-429d-bd1c-4fffaee90419")
 	)
 	(junction
 		(at 48.26 76.2)
@@ -1932,7 +1944,7 @@
 		(uuid "f7560414-0f4e-43bc-b1a5-64cef5520900")
 	)
 	(junction
-		(at 114.3 39.37)
+		(at 128.27 39.37)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "faa815f3-abc1-4ca7-a2ef-4908d36ae4ef")
@@ -1944,40 +1956,56 @@
 		(uuid "fdbad4fe-fc92-4848-874a-22df34043b79")
 	)
 	(no_connect
-		(at 151.13 55.88)
+		(at 165.1 55.88)
 		(uuid "2c6bd36f-9334-465f-9c5c-70d84b019359")
 	)
 	(no_connect
-		(at 115.57 66.04)
+		(at 129.54 66.04)
 		(uuid "47c5d75d-149e-4976-a209-f12f4c958488")
 	)
 	(no_connect
-		(at 115.57 68.58)
+		(at 129.54 68.58)
 		(uuid "4fd6e852-49d6-46c1-bc6d-a553842e3a82")
 	)
 	(no_connect
-		(at 115.57 60.96)
+		(at 129.54 60.96)
 		(uuid "6344875b-550b-4124-bab9-24042a432f77")
 	)
 	(no_connect
-		(at 151.13 58.42)
+		(at 165.1 58.42)
 		(uuid "7977bab7-7573-453b-9998-c0359066e8b1")
 	)
 	(no_connect
-		(at 151.13 60.96)
+		(at 165.1 60.96)
 		(uuid "8b91b850-19b2-428b-bcfd-be15169ee77c")
 	)
 	(no_connect
-		(at 151.13 66.04)
-		(uuid "8c589b8f-3032-484f-8966-56a81f096079")
-	)
-	(no_connect
-		(at 151.13 71.12)
+		(at 165.1 71.12)
 		(uuid "b6a47032-b311-453e-8eb0-c0a344d8ef28")
 	)
 	(no_connect
-		(at 115.57 58.42)
+		(at 129.54 58.42)
 		(uuid "f5ed2b25-ff6c-458b-b452-43118cbb419e")
+	)
+	(wire
+		(pts
+			(xy 107.95 57.15) (xy 106.68 57.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0e0341c1-27f5-4b46-9fe3-e0bdbe097ea1")
+	)
+	(wire
+		(pts
+			(xy 106.68 48.26) (xy 106.68 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0e70a984-3933-4ffc-8fe8-6c17dea4ceef")
 	)
 	(wire
 		(pts
@@ -2001,6 +2029,16 @@
 	)
 	(wire
 		(pts
+			(xy 87.63 76.2) (xy 106.68 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1b997876-c20f-46b8-8e9c-1863ff7e4f86")
+	)
+	(wire
+		(pts
 			(xy 107.95 97.79) (xy 109.22 97.79)
 		)
 		(stroke
@@ -2011,7 +2049,27 @@
 	)
 	(wire
 		(pts
-			(xy 90.17 66.04) (xy 90.17 76.2)
+			(xy 166.37 66.04) (xy 165.1 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1e974abe-7ae8-4e61-87ef-4c7f0e2053fd")
+	)
+	(wire
+		(pts
+			(xy 87.63 48.26) (xy 106.68 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2b071002-95e8-4fef-8e53-c8fd70b2e236")
+	)
+	(wire
+		(pts
+			(xy 87.63 71.12) (xy 87.63 76.2)
 		)
 		(stroke
 			(width 0)
@@ -2031,7 +2089,7 @@
 	)
 	(wire
 		(pts
-			(xy 114.3 55.88) (xy 115.57 55.88)
+			(xy 128.27 55.88) (xy 129.54 55.88)
 		)
 		(stroke
 			(width 0)
@@ -2041,7 +2099,7 @@
 	)
 	(wire
 		(pts
-			(xy 114.3 50.8) (xy 115.57 50.8)
+			(xy 128.27 50.8) (xy 129.54 50.8)
 		)
 		(stroke
 			(width 0)
@@ -2081,16 +2139,6 @@
 	)
 	(wire
 		(pts
-			(xy 90.17 76.2) (xy 115.57 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "465485ce-77b0-45ef-9b7d-b9b240053189")
-	)
-	(wire
-		(pts
 			(xy 45.72 48.26) (xy 52.07 48.26)
 		)
 		(stroke
@@ -2108,6 +2156,26 @@
 			(type default)
 		)
 		(uuid "53ebff05-a72a-4471-9dd0-c344acd50ff3")
+	)
+	(wire
+		(pts
+			(xy 88.9 68.58) (xy 87.63 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "56bc57b5-5f0a-4ffb-8b63-94090fca7682")
+	)
+	(wire
+		(pts
+			(xy 119.38 48.26) (xy 124.46 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5d127053-fed1-4343-9461-f5e485591feb")
 	)
 	(wire
 		(pts
@@ -2141,6 +2209,16 @@
 	)
 	(wire
 		(pts
+			(xy 87.63 48.26) (xy 82.55 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7e31a090-da96-4734-acae-fe6441cddd60")
+	)
+	(wire
+		(pts
 			(xy 52.07 48.26) (xy 52.07 39.37)
 		)
 		(stroke
@@ -2148,6 +2226,16 @@
 			(type default)
 		)
 		(uuid "7e61465b-0a85-4494-b6ea-0f4000e346fe")
+	)
+	(wire
+		(pts
+			(xy 106.68 59.69) (xy 106.68 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "844ff2bd-78c5-496f-a877-6489f314f6a5")
 	)
 	(wire
 		(pts
@@ -2161,7 +2249,7 @@
 	)
 	(wire
 		(pts
-			(xy 110.49 39.37) (xy 110.49 48.26)
+			(xy 124.46 41.91) (xy 124.46 48.26)
 		)
 		(stroke
 			(width 0)
@@ -2191,7 +2279,7 @@
 	)
 	(wire
 		(pts
-			(xy 114.3 63.5) (xy 115.57 63.5)
+			(xy 128.27 63.5) (xy 129.54 63.5)
 		)
 		(stroke
 			(width 0)
@@ -2211,7 +2299,7 @@
 	)
 	(wire
 		(pts
-			(xy 110.49 48.26) (xy 115.57 48.26)
+			(xy 124.46 48.26) (xy 129.54 48.26)
 		)
 		(stroke
 			(width 0)
@@ -2241,23 +2329,23 @@
 	)
 	(wire
 		(pts
-			(xy 90.17 48.26) (xy 90.17 60.96)
+			(xy 106.68 76.2) (xy 129.54 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b5300468-705b-4110-8de6-2b507a163e69")
+	)
+	(wire
+		(pts
+			(xy 87.63 48.26) (xy 87.63 66.04)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "b5426b30-7e28-4773-acf4-b0c34412b1e1")
-	)
-	(wire
-		(pts
-			(xy 90.17 48.26) (xy 82.55 48.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b612e47b-b1df-4828-9b37-f7a9f6841f9c")
 	)
 	(wire
 		(pts
@@ -2271,17 +2359,7 @@
 	)
 	(wire
 		(pts
-			(xy 104.14 48.26) (xy 110.49 48.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c096816d-f110-4646-aa7c-fef8fd312cb8")
-	)
-	(wire
-		(pts
-			(xy 151.13 68.58) (xy 152.4 68.58)
+			(xy 165.1 68.58) (xy 166.37 68.58)
 		)
 		(stroke
 			(width 0)
@@ -2291,7 +2369,17 @@
 	)
 	(wire
 		(pts
-			(xy 152.4 63.5) (xy 151.13 63.5)
+			(xy 106.68 48.26) (xy 111.76 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d44a2604-a7fc-4d73-bef7-8d3b317bd62e")
+	)
+	(wire
+		(pts
+			(xy 166.37 63.5) (xy 165.1 63.5)
 		)
 		(stroke
 			(width 0)
@@ -2311,7 +2399,7 @@
 	)
 	(wire
 		(pts
-			(xy 114.3 39.37) (xy 114.3 50.8)
+			(xy 128.27 39.37) (xy 128.27 50.8)
 		)
 		(stroke
 			(width 0)
@@ -2321,7 +2409,7 @@
 	)
 	(wire
 		(pts
-			(xy 67.31 76.2) (xy 90.17 76.2)
+			(xy 67.31 76.2) (xy 87.63 76.2)
 		)
 		(stroke
 			(width 0)
@@ -2329,18 +2417,8 @@
 		)
 		(uuid "f25ec509-4e68-47c1-8a28-3b44b8158839")
 	)
-	(wire
-		(pts
-			(xy 90.17 48.26) (xy 96.52 48.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ffb61652-3212-48c2-8efd-32d05436b6d2")
-	)
 	(label "LED1_DATA"
-		(at 90.17 63.5 0)
+		(at 88.9 68.58 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2349,8 +2427,18 @@
 		)
 		(uuid "07ea2f1d-71bc-4839-9310-134c2c68504b")
 	)
+	(label "LED2_DATA"
+		(at 166.37 66.04 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0823afcb-f855-46c2-9255-bbbc9719b1b7")
+	)
 	(label "MIC_SD"
-		(at 114.3 63.5 180)
+		(at 128.27 63.5 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2360,7 +2448,7 @@
 		(uuid "0bb4c6c4-4a4e-4cce-8864-16add91d265f")
 	)
 	(label "MIC_SCK"
-		(at 114.3 55.88 180)
+		(at 128.27 55.88 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2370,7 +2458,7 @@
 		(uuid "28c00346-46a8-4df1-982d-5312e6bb6fac")
 	)
 	(label "MIC_WS"
-		(at 152.4 68.58 0)
+		(at 166.37 68.58 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2399,6 +2487,16 @@
 		)
 		(uuid "86b12218-6c4d-4228-9e60-2f679adc13f7")
 	)
+	(label "LED2_DATA"
+		(at 107.95 57.15 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8b2d7350-ca30-4a60-9394-3ce8e39d959d")
+	)
 	(label "MIC_SD"
 		(at 88.9 97.79 180)
 		(effects
@@ -2410,7 +2508,7 @@
 		(uuid "d0609112-4f93-462a-83ff-c93693848183")
 	)
 	(label "LED1_DATA"
-		(at 152.4 63.5 0)
+		(at 166.37 63.5 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2421,17 +2519,16 @@
 	)
 	(symbol
 		(lib_id "Diode:1N5817")
-		(at 100.33 48.26 0)
+		(at 115.57 48.26 0)
 		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "08276e82-1099-4732-97a8-e6df641f8488")
 		(property "Reference" "D1"
-			(at 100.6475 41.91 0)
+			(at 115.57 43.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2439,7 +2536,7 @@
 			)
 		)
 		(property "Value" "1N5817"
-			(at 100.6475 44.45 0)
+			(at 115.57 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2447,7 +2544,7 @@
 			)
 		)
 		(property "Footprint" "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal"
-			(at 100.33 52.705 0)
+			(at 115.57 52.705 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2456,7 +2553,7 @@
 			)
 		)
 		(property "Datasheet" "http://www.vishay.com/docs/88525/1n5817.pdf"
-			(at 100.33 48.26 0)
+			(at 115.57 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2465,7 +2562,7 @@
 			)
 		)
 		(property "Description" "20V 1A Schottky Barrier Rectifier Diode, DO-41"
-			(at 100.33 48.26 0)
+			(at 115.57 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2555,7 +2652,7 @@
 	)
 	(symbol
 		(lib_id "LEDnet:ESP32-C3_SUPERMINI_SMD")
-		(at 133.35 60.96 0)
+		(at 147.32 60.96 0)
 		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
@@ -2564,7 +2661,7 @@
 		(dnp no)
 		(uuid "1e9bfd3c-3b0c-4fa6-84f9-32255f564a1a")
 		(property "Reference" "U2"
-			(at 133.35 40.64 0)
+			(at 147.32 40.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2572,7 +2669,7 @@
 			)
 		)
 		(property "Value" "ESP32"
-			(at 133.35 43.18 0)
+			(at 147.32 43.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2580,7 +2677,7 @@
 			)
 		)
 		(property "Footprint" "LEDnet:MODULE_ESP32-C3_SUPERMINI"
-			(at 133.35 60.96 0)
+			(at 147.32 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2590,7 +2687,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 133.35 60.96 0)
+			(at 147.32 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2599,7 +2696,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 133.35 60.96 0)
+			(at 147.32 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2608,7 +2705,7 @@
 			)
 		)
 		(property "MF" "Espressif Systems"
-			(at 133.35 60.96 0)
+			(at 147.32 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2618,7 +2715,7 @@
 			)
 		)
 		(property "MAXIMUM_PACKAGE_HEIGHT" "4.2mm"
-			(at 133.35 60.96 0)
+			(at 147.32 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2628,7 +2725,7 @@
 			)
 		)
 		(property "Package" "None"
-			(at 133.35 60.96 0)
+			(at 147.32 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2638,7 +2735,7 @@
 			)
 		)
 		(property "Price" "None"
-			(at 133.35 60.96 0)
+			(at 147.32 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2648,7 +2745,7 @@
 			)
 		)
 		(property "Check_prices" "https://www.snapeda.com/parts/ESP32-C3%20SuperMini_SMD/Espressif+Systems/view-part/?ref=eda"
-			(at 133.35 60.96 0)
+			(at 147.32 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2658,7 +2755,7 @@
 			)
 		)
 		(property "STANDARD" "Manufacturer Recommendations"
-			(at 133.35 60.96 0)
+			(at 147.32 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2668,7 +2765,7 @@
 			)
 		)
 		(property "PARTREV" ""
-			(at 133.35 60.96 0)
+			(at 147.32 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2678,7 +2775,7 @@
 			)
 		)
 		(property "SnapEDA_Link" "https://www.snapeda.com/parts/ESP32-C3%20SuperMini_SMD/Espressif+Systems/view-part/?ref=snap"
-			(at 133.35 60.96 0)
+			(at 147.32 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2688,7 +2785,7 @@
 			)
 		)
 		(property "MP" "ESP32-C3 SuperMini_SMD"
-			(at 133.35 60.96 0)
+			(at 147.32 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2698,7 +2795,7 @@
 			)
 		)
 		(property "Description_1" "Super tiny ESP32-C3 board"
-			(at 133.35 60.96 0)
+			(at 147.32 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2708,7 +2805,7 @@
 			)
 		)
 		(property "Availability" "Not in stock"
-			(at 133.35 60.96 0)
+			(at 147.32 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2718,7 +2815,7 @@
 			)
 		)
 		(property "MANUFACTURER" "Espressif"
-			(at 133.35 60.96 0)
+			(at 147.32 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2987,7 +3084,7 @@
 	)
 	(symbol
 		(lib_id "LEDnet:Conn_LED_Out")
-		(at 85.09 63.5 0)
+		(at 82.55 68.58 0)
 		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
@@ -2996,7 +3093,7 @@
 		(dnp no)
 		(uuid "5c9d49b0-013c-41b7-a5bf-59ea207a2167")
 		(property "Reference" "J3"
-			(at 85.09 68.58 0)
+			(at 82.55 73.66 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3004,7 +3101,7 @@
 			)
 		)
 		(property "Value" "LED1"
-			(at 82.55 57.785 0)
+			(at 82.55 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3012,7 +3109,7 @@
 			)
 		)
 		(property "Footprint" "LEDnet:LED_Wire_Connector"
-			(at 85.09 63.5 0)
+			(at 82.55 68.58 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3021,7 +3118,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 85.09 63.5 0)
+			(at 82.55 68.58 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3030,7 +3127,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x03, script generated"
-			(at 85.09 63.5 0)
+			(at 82.55 68.58 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3058,7 +3155,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 110.49 39.37 270)
+		(at 124.46 41.91 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3066,7 +3163,7 @@
 		(dnp no)
 		(uuid "8e53383c-bf75-4e7a-8e00-f0a085bb776b")
 		(property "Reference" "#FLG03"
-			(at 112.395 39.37 0)
+			(at 126.365 41.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3075,7 +3172,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 114.3 39.37 0)
+			(at 128.27 41.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3084,7 +3181,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 110.49 39.37 0)
+			(at 124.46 41.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3093,7 +3190,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 110.49 39.37 0)
+			(at 124.46 41.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3102,7 +3199,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 110.49 39.37 0)
+			(at 124.46 41.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3124,7 +3221,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 114.3 39.37 0)
+		(at 128.27 39.37 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3132,7 +3229,7 @@
 		(dnp no)
 		(uuid "9bf0a2e8-247b-4d6d-b574-fb0f8711d398")
 		(property "Reference" "#PWR04"
-			(at 114.3 43.18 0)
+			(at 128.27 43.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3141,7 +3238,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 114.3 35.56 0)
+			(at 128.27 35.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3149,7 +3246,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 114.3 39.37 0)
+			(at 128.27 39.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3158,7 +3255,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 114.3 39.37 0)
+			(at 128.27 39.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3167,7 +3264,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 114.3 39.37 0)
+			(at 128.27 39.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3189,7 +3286,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 114.3 39.37 270)
+		(at 128.27 39.37 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3197,7 +3294,7 @@
 		(dnp no)
 		(uuid "a9164f6c-0c62-4f51-b9f2-cca03b789d89")
 		(property "Reference" "#FLG01"
-			(at 116.205 39.37 0)
+			(at 130.175 39.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3206,7 +3303,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 118.11 39.37 0)
+			(at 132.08 39.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3215,7 +3312,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 114.3 39.37 0)
+			(at 128.27 39.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3224,7 +3321,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 114.3 39.37 0)
+			(at 128.27 39.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3233,7 +3330,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 114.3 39.37 0)
+			(at 128.27 39.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3517,6 +3614,77 @@
 			(project ""
 				(path "/e007e8f8-9826-4d53-b930-4f8e505d82b8"
 					(reference "#PWR02")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "LEDnet:Conn_LED_Out")
+		(at 101.6 57.15 0)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b4905bc5-932e-4a09-b282-8eb0e6f02802")
+		(property "Reference" "J4"
+			(at 101.6 62.23 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LED2"
+			(at 101.6 52.07 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "LEDnet:LED_Wire_Connector"
+			(at 101.6 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 101.6 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x03, script generated"
+			(at 101.6 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "c88112e4-3295-4f5c-9bdb-c0187aec6e12")
+		)
+		(pin "1"
+			(uuid "f697734a-84c2-4393-84cd-13beff423876")
+		)
+		(pin "3"
+			(uuid "073e442a-0bb7-478d-8033-0392f63c7331")
+		)
+		(instances
+			(project "controller-pcb"
+				(path "/e007e8f8-9826-4d53-b930-4f8e505d82b8"
+					(reference "J4")
 					(unit 1)
 				)
 			)

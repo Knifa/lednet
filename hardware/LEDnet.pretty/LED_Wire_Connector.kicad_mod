@@ -4,7 +4,7 @@
 	(generator_version "9.0")
 	(layer "F.Cu")
 	(property "Reference" "REF**"
-		(at 0 -2.5 0)
+		(at 0 -2 0)
 		(unlocked yes)
 		(layer "F.SilkS")
 		(uuid "d18437a2-df73-4e04-be4d-2e274993c1e4")
@@ -16,7 +16,7 @@
 		)
 	)
 	(property "Value" "LED_Wire_Connector"
-		(at 0 4 0)
+		(at 0 3.75 0)
 		(unlocked yes)
 		(layer "F.Fab")
 		(uuid "d1c7536d-9ab3-455b-8955-5f1de524862c")
@@ -55,7 +55,7 @@
 	)
 	(attr smd)
 	(fp_text user "G"
-		(at -3 2.5 0)
+		(at -2.5 2 0)
 		(unlocked yes)
 		(layer "F.SilkS")
 		(uuid "0fbfd63e-6aa2-48ed-98ef-4261e560cc3a")
@@ -67,7 +67,7 @@
 		)
 	)
 	(fp_text user "V"
-		(at 3 2.5 0)
+		(at 2.5 2 0)
 		(unlocked yes)
 		(layer "F.SilkS")
 		(uuid "12b95a12-89cb-466f-82cd-947d1275f4dd")
@@ -79,7 +79,7 @@
 		)
 	)
 	(fp_text user "D"
-		(at 0 2.5 0)
+		(at 0 2 0)
 		(unlocked yes)
 		(layer "F.SilkS")
 		(uuid "48bb3cf1-b21b-41f1-b2c9-0bc96aec2381")
@@ -91,7 +91,7 @@
 		)
 	)
 	(fp_text user "${REFERENCE}"
-		(at 0 5.75 0)
+		(at 0 5.25 0)
 		(unlocked yes)
 		(layer "F.Fab")
 		(uuid "6ef71c93-6734-4438-84d7-e5412455bb3b")
@@ -103,8 +103,8 @@
 		)
 	)
 	(pad "1" thru_hole rect
-		(at -3 0)
-		(size 2 3)
+		(at -2.5 0)
+		(size 2 2)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
@@ -112,15 +112,15 @@
 	)
 	(pad "2" thru_hole rect
 		(at 0 0)
-		(size 2 3)
+		(size 2 2)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(uuid "71275244-0e7d-43d5-aa1a-69741092fdc2")
 	)
 	(pad "3" thru_hole rect
-		(at 3 0)
-		(size 2 3)
+		(at 2.5 0)
+		(size 2 2)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
