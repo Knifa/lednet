@@ -1,0 +1,14 @@
+idf_component_register(
+  SRCS
+    animation.cpp
+    led.cpp
+    main.cpp
+    mic.cpp
+    utils.cpp
+  PRIV_REQUIRES
+    esp_driver_i2s
+    esp_timer
+    esp_wifi
+    esp-dsp
+    nvs_flash
+)

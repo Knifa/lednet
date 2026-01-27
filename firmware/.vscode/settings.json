@@ -1,0 +1,22 @@
+{
+  "C_Cpp.intelliSenseEngine": "disabled",
+  "idf.espIdfPath": "/home/dan/esp/v5.5.2/esp-idf",
+  "idf.pythonInstallPath": "/usr/bin/python",
+  "idf.openOcdConfigs": [
+    "board/esp32c3-builtin.cfg"
+  ],
+  "idf.port": "/dev/ttyACM0",
+  "idf.toolsPath": "/home/dan/.espressif",
+  "idf.customExtraVars": {
+    "IDF_TARGET": "esp32c3",
+    "OPENOCD_USB_ADAPTER_LOCATION": "3-2"
+  },
+  "cmake.configureOnOpen": false,
+  "clangd.path": "/home/dan/.espressif/tools/esp-clang/esp-19.1.2_20250312/esp-clang/bin/clangd",
+  "clangd.arguments": [
+    "--background-index",
+    "--query-driver=**",
+    "--compile-commands-dir=/home/dan/Workspace/lednet/firmware/build"
+  ],
+  "idf.flashType": "UART"
+}
