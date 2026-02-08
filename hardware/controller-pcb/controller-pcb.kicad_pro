@@ -518,7 +518,7 @@
       "plot": "output/",
       "pos_files": "",
       "specctra_dsn": "",
-      "step": "controller-pcb.step",
+      "step": "../../../../Desktop/controller-pcb.step",
       "svg": "",
       "vrml": ""
     },

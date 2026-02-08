@@ -440,13 +440,13 @@
 	(embedded_fonts no)
 	(model "$KIPRJMOD/../LEDnet.3dshapes/MODULE_ESP32-C3_SUPERMINI.step"
 		(offset
-			(xyz 0 0 0)
+			(xyz 9 -11.25 0)
 		)
 		(scale
 			(xyz 1 1 1)
 		)
 		(rotate
-			(xyz -90 -0 -0)
+			(xyz -90 -0 -180)
 		)
 	)
 )
