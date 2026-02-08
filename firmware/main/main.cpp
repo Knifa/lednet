@@ -4,6 +4,7 @@
 #include <esp_log.h>
 #include <esp_timer.h>
 #include <esp_wifi.h>
+#include <esp_wifi_types.h>
 
 #include <nvs_flash.h>
 
@@ -51,10 +52,11 @@ extern "C" void app_main() {
   esp_netif_create_default_wifi_sta();
 
   wifi_init_config_t wifi_cfg = WIFI_INIT_CONFIG_DEFAULT();
-  wifi_cfg.nvs_enable = false;
   ESP_ERROR_CHECK(esp_wifi_init(&wifi_cfg));
   ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_STA));
   ESP_ERROR_CHECK(esp_wifi_start());
+  ESP_ERROR_CHECK(esp_wifi_set_max_tx_power(56));
+  ESP_ERROR_CHECK(esp_wifi_set_ps(WIFI_PS_NONE));
 
   wifi_config_t wifi_config = {.sta = {
                                    .ssid = WIFI_SSID,

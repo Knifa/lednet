@@ -34,6 +34,7 @@ class WaveAnimation : public Animation {
 public:
   Color color;
   float speed = 1.0f; // Waves per second
+  bool reverse = false;
 
   void update(const FrameTime &ft) override;
 };

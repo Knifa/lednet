@@ -29,8 +29,6 @@ constexpr auto FFT_BINS = FFT_SIZE / 2;
 constexpr auto HZ_PER_BIN = SAMPLE_RATE / FFT_SIZE;
 constexpr auto US_PER_BUFFER = BUFFER_SIZE * 1'000'000 / SAMPLE_RATE;
 
-constexpr auto GAIN = 50;
-
 static i2s_chan_handle_t mic_handle;
 static std::array<int32_t, BUFFER_SIZE> mic_buffer;
 
@@ -104,7 +102,7 @@ static void read_mic() {
 
   for (int i = 0; i < mic_buffer.size(); i++) {
     mic_buffer[i] = mic_buffer[i] >> 8;
-    mic_buffer[i] *= GAIN;
+    mic_buffer[i] *= settings::MIC_GAIN;
     mic_buffer[i] = std::clamp(mic_buffer[i], MIN_24BIT, MAX_24BIT);
   }
 

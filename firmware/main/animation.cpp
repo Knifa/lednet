@@ -48,7 +48,7 @@ void WaveAnimation::update(const FrameTime &ft) {
 
   for (int i = 0; i < led::LED_COUNT; i++) {
     int pos_phase = (i * 256) / led::LED_COUNT;
-    std::uint8_t phase = (time_phase + pos_phase) % 256;
+    std::uint8_t phase = (time_phase + (!reverse ? -pos_phase : pos_phase)) % 256;
 
     int brightness = SINE_LUT[phase];
 
