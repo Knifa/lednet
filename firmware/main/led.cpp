@@ -81,8 +81,9 @@ void led::task_main(void *) {
   auto tick_start = esp_timer_get_time();
   auto tick_last = tick_start;
 
-  animation_solid.color = {.r = 255, .g = 255, .b = 255};
+  animation_solid.color = {.r = 255, .g = 128, .b = 0};
   animation_wave.color = animation_solid.color;
+  animation_wave.reverse = true;
 
   Animation &current_animation = animation_rainbow;
   current_animation.reset(frame_time);
