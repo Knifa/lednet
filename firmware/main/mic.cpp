@@ -69,7 +69,7 @@ void mic::task_main(void *) {
     if (frame_counter++ % 5 == 0) {
       printf("\033[H");
 
-      printf("mean abs: %8d\n", (int) (mean_abs_smoothed * 100 / MAX_24BIT));
+      printf("mean abs: %8d\n", (int)(mean_abs_smoothed * 100 / MAX_24BIT));
       printf("bin max : %8d\n", fft_bins_max);
 
       const int height = 10;

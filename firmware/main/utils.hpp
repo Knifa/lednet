@@ -1,5 +1,6 @@
 #pragma once
 
+#include <algorithm>
 #include <cstdint>
 
 struct Color {
@@ -70,4 +71,74 @@ inline Color hsl_to_rgb(std::uint8_t h, std::uint8_t s, std::uint8_t l) {
   int p = 2 * l - q;
 
   return {hue_to_rgb(p, q, h + 85), hue_to_rgb(p, q, h), hue_to_rgb(p, q, h - 85)};
+}
+
+struct HsvColor {
+  std::uint8_t h, s, v;
+};
+
+// RGB to HSV (all values 0-255, inverse of hsv_to_rgb)
+inline constexpr HsvColor rgb_to_hsv(Color c) {
+  int r = c.r, g = c.g, b = c.b;
+  int max_c = std::max({r, g, b});
+  int min_c = std::min({r, g, b});
+  int delta = max_c - min_c;
+
+  std::uint8_t v = max_c;
+
+  if (max_c == 0) {
+    return {0, 0, 0};
+  }
+
+  std::uint8_t s = (delta * 255) / max_c;
+
+  if (delta == 0) {
+    return {0, s, v};
+  }
+
+  int h;
+  if (max_c == r) {
+    h = (43 * (g - b)) / delta;
+  } else if (max_c == g) {
+    h = 85 + (43 * (b - r)) / delta;
+  } else {
+    h = 171 + (43 * (r - g)) / delta;
+  }
+
+  if (h < 0)
+    h += 256;
+
+  return {(std::uint8_t)h, s, v};
+}
+
+// Blend two RGB colors by interpolating in HSV space.
+// t=0 returns a, t=255 returns b. Hue interpolates via shortest arc.
+inline constexpr Color lerp_color_hsv(Color a, Color b, std::uint8_t t) {
+  auto ha = rgb_to_hsv(a);
+  auto hb = rgb_to_hsv(b);
+
+  // When a color is black or unsaturated, its hue is meaningless —
+  // use the other color's hue to avoid phantom color shifts.
+  if (ha.v == 0 || ha.s == 0)
+    ha.h = hb.h;
+  if (hb.v == 0 || hb.s == 0)
+    hb.h = ha.h;
+
+  int s = (ha.s * (255 - t) + hb.s * t) / 255;
+  int v = (ha.v * (255 - t) + hb.v * t) / 255;
+
+  // Shortest path around the hue wheel
+  int diff = (int)hb.h - (int)ha.h;
+  if (diff > 128)
+    diff -= 256;
+  if (diff < -128)
+    diff += 256;
+
+  int h = (int)ha.h + (diff * t) / 255;
+  if (h < 0)
+    h += 256;
+  if (h >= 256)
+    h -= 256;
+
+  return hsv_to_rgb(h, s, v);
 }

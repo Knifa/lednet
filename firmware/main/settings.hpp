@@ -13,7 +13,7 @@ constexpr int LED_HZ = 50;
 
 // Brightness will be scaled to keep power usage under the PSU's maximum.
 constexpr float POWER_MA_PER_LED = 20.0f;
-constexpr float POWER_PSU_MAX_MA = 500.0f;
+constexpr float POWER_PSU_MAX_MA = 1000.0f;
 
 constexpr auto MIC_I2S_SD_PIN = GPIO_NUM_10;
 constexpr auto MIC_I2S_SCK_PIN = GPIO_NUM_7;

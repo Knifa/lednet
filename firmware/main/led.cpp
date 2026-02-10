@@ -1,5 +1,6 @@
 #include "led.hpp"
 #include "animation.hpp"
+#include "palette.hpp"
 #include "settings.hpp"
 #include "utils.hpp"
 
@@ -57,8 +58,7 @@ static std::array<Color, led::LED_COUNT> pixels;
 static led_strip_handle_t init_led_strip(void);
 
 static SolidAnimation animation_solid;
-static WaveAnimation animation_wave;
-static RainbowAnimation animation_rainbow;
+static PaletteAnimation animation_palette;
 static NotificationAnimation animation_notification;
 
 struct NotificationData {
@@ -66,9 +66,13 @@ struct NotificationData {
   int repeat;
 };
 
-static std::optional<NotificationData> current_notification = std::nullopt;
-static std::optional<NotificationData> queued_notification = std::nullopt;
+static std::optional<NotificationData> pending_notification = std::nullopt;
 static std::mutex notification_mutex;
+
+enum class LedState { ANIMATING, FADE_OUT, NOTIFYING, FADE_IN };
+
+constexpr int64_t FADE_DURATION = 200'000; // 200ms
+static int master_brightness = 255;
 
 void led::task_main(void *) {
   ESP_LOGI(TAG, "Starting LED task");
@@ -82,11 +86,16 @@ void led::task_main(void *) {
   auto tick_last = tick_start;
 
   animation_solid.color = {.r = 255, .g = 128, .b = 0};
-  animation_wave.color = animation_solid.color;
-  animation_wave.reverse = true;
+  animation_palette.palette = palettes::aurora;
+  animation_palette.period_ms = 5000;
+  animation_palette.scale = 3;
 
-  Animation &current_animation = animation_rainbow;
+  Animation &current_animation = animation_palette;
   current_animation.reset(frame_time);
+
+  LedState state = LedState::ANIMATING;
+  NotificationData current_notification;
+  int64_t fade_start = 0;
 
   while (1) {
     auto tick_now = esp_timer_get_time();
@@ -94,34 +103,68 @@ void led::task_main(void *) {
     frame_time.dt = tick_now - tick_last;
     tick_last = tick_now;
 
-    if (!current_notification) {
-      std::lock_guard lock(notification_mutex);
-      if (queued_notification) {
-        current_notification = queued_notification;
-        queued_notification = std::nullopt;
+    switch (state) {
+    case LedState::ANIMATING: {
+      current_animation.update(frame_time);
+      master_brightness = 255;
 
-        animation_notification.color = current_notification->color;
-        animation_notification.reset(frame_time);
+      std::lock_guard lock(notification_mutex);
+      if (pending_notification) {
+        current_notification = *pending_notification;
+        pending_notification = std::nullopt;
+        animation_notification.color = current_notification.color;
+        state = LedState::FADE_OUT;
+        fade_start = frame_time.t;
       }
-    } else {
+      break;
+    }
+
+    case LedState::FADE_OUT: {
+      current_animation.update(frame_time);
+      int elapsed = frame_time.t - fade_start;
+      if (elapsed >= FADE_DURATION) {
+        master_brightness = 0;
+        animation_notification.reset(frame_time);
+        state = LedState::NOTIFYING;
+      } else {
+        master_brightness = 255 - elapsed * 255 / FADE_DURATION;
+      }
+      break;
+    }
+
+    case LedState::NOTIFYING: {
+      master_brightness = 255;
+      animation_notification.update(frame_time);
       if (animation_notification.done) {
-        current_notification->repeat--;
-        if (current_notification->repeat <= 0) {
-          current_notification = std::nullopt;
+        current_notification.repeat--;
+        if (current_notification.repeat <= 0) {
+          state = LedState::FADE_IN;
+          fade_start = frame_time.t;
         } else {
           animation_notification.reset(frame_time);
         }
       }
+      break;
     }
 
-    if (current_notification) {
-      animation_notification.update(frame_time);
-    } else {
+    case LedState::FADE_IN: {
       current_animation.update(frame_time);
+      int elapsed = frame_time.t - fade_start;
+      if (elapsed >= FADE_DURATION) {
+        master_brightness = 255;
+        state = LedState::ANIMATING;
+      } else {
+        master_brightness = elapsed * 255 / FADE_DURATION;
+      }
+      break;
+    }
     }
 
     for (auto [i, p] : std::views::enumerate(pixels)) {
-      ESP_ERROR_CHECK(led_strip_set_pixel(strip, i, p.r, p.g, p.b));
+      auto r = led_output_lut[p.r * master_brightness / 255];
+      auto g = led_output_lut[p.g * master_brightness / 255];
+      auto b = led_output_lut[p.b * master_brightness / 255];
+      ESP_ERROR_CHECK(led_strip_set_pixel(strip, i, r, g, b));
     }
     ESP_ERROR_CHECK(led_strip_refresh(strip));
     xTaskDelayUntil(&last_wake, LED_TICKRATE);
@@ -153,7 +196,7 @@ static led_strip_handle_t init_led_strip(void) {
 
 void led::queue_notification(Color c, int repeat) {
   std::lock_guard lock(notification_mutex);
-  queued_notification = {.color = c, .repeat = repeat};
+  pending_notification = {.color = c, .repeat = repeat};
 }
 
 void led::set_pixel(int i, int r, int g, int b) {
@@ -161,9 +204,9 @@ void led::set_pixel(int i, int r, int g, int b) {
     return;
 
   pixels[i] = {
-      led_output_lut[r],
-      led_output_lut[g],
-      led_output_lut[b],
+      (uint8_t) r,
+      (uint8_t) g,
+      (uint8_t) b
   };
 }
 
