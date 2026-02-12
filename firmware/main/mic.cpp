@@ -3,18 +3,24 @@
 #include <cmath>
 #include <cstdint>
 #include <cstdlib>
-#include <limits>
-#include <numeric>
+#include <span>
 
 #include <driver/i2s_std.h>
 #include <esp_dsp.h>
 #include <esp_err.h>
+#include <esp_log.h>
 #include <esp_timer.h>
 #include <freertos/FreeRTOS.h>
-#include <sys/types.h>
 
+#include "drone_model.hpp"
+#include "led.hpp"
 #include "mic.hpp"
+#include "nn.hpp"
 #include "settings.hpp"
+
+#ifdef ENABLE_MIC_STREAM
+#include "mic_stream.hpp"
+#endif
 
 constexpr auto *TAG = "mic";
 
@@ -22,98 +28,106 @@ constexpr int32_t MAX_24BIT = (1 << 23) - 1;
 constexpr int32_t MIN_24BIT = -(1 << 23);
 
 constexpr auto SAMPLE_RATE = 8'000;
-constexpr auto BUFFER_SIZE = 64;
-constexpr auto FFT_SIZE = BUFFER_SIZE;
-constexpr auto FFT_BINS = FFT_SIZE / 2;
+constexpr auto BUFFER_SIZE = 128;      // I2S read size (samples)
+constexpr auto FRAME_MS = 32;         // process audio every 32ms
+constexpr auto FRAME_SAMPLES = SAMPLE_RATE * FRAME_MS / 1000; // 256
 
-constexpr auto HZ_PER_BIN = SAMPLE_RATE / FFT_SIZE;
-constexpr auto US_PER_BUFFER = BUFFER_SIZE * 1'000'000 / SAMPLE_RATE;
+// Log-spaced band edges are in drone_model.hpp (DRONE_MODEL_BAND_EDGES)
 
 static i2s_chan_handle_t mic_handle;
 static std::array<int32_t, BUFFER_SIZE> mic_buffer;
 
-static std::array<int16_t, FFT_SIZE * 2> fft_data;
-static std::array<int, FFT_SIZE / 2> fft_bins_smoothed;
+static std::array<int32_t, FRAME_SAMPLES> frame_buf;
+static int frame_sample_pos = 0;
 
-static int mean_abs_smoothed = 0;
+// FFT working buffer: interleaved [re, im, re, im, ...]
+static std::array<int16_t, FRAME_SAMPLES * 2> fft_data;
 
 static void init_mic();
 static void read_mic();
+static void process_frame(std::span<const int32_t> samples);
 
 void mic::task_main(void *) {
-  ESP_ERROR_CHECK(dsps_fft2r_init_sc16(nullptr, FFT_SIZE));
   init_mic();
+  ESP_ERROR_CHECK(dsps_fft2r_init_sc16(nullptr, FRAME_SAMPLES));
+  nn::init();
+#ifdef ENABLE_MIC_STREAM
+  mic_stream::init();
+#endif
 
-  int frame_counter = 0;
-
-  while (1) {
+  while (true) {
     read_mic();
 
-    int mean_abs =
-        std::accumulate(mic_buffer.begin(), mic_buffer.end(), 0LL,
-                        [](long long acc, int32_t sample) { return acc + std::abs(sample); }) /
-        mic_buffer.size();
-    mean_abs_smoothed = (mean_abs_smoothed * 90 + mean_abs * 10) / 100;
+    std::copy(mic_buffer.begin(), mic_buffer.end(),
+              frame_buf.begin() + frame_sample_pos);
+    frame_sample_pos += BUFFER_SIZE;
 
-    for (auto i = 0; i < FFT_BINS; i++) {
-      int real = fft_data[i * 2];
-      int imag = fft_data[i * 2 + 1];
-      int magnitude_sq = real * real + imag * imag;
-      int magnitude = sqrtf(magnitude_sq);
-      fft_bins_smoothed[i] = (fft_bins_smoothed[i] * 90 + magnitude * 10) / 100;
+    if (frame_sample_pos >= FRAME_SAMPLES) {
+      process_frame(frame_buf);
+      frame_sample_pos = 0;
     }
 
-    // int fft_bins_max = *std::max_element(fft_bins_smoothed.begin() + 5, fft_bins_smoothed.end());
-    int fft_bins_max = 1000;
-
-    if (frame_counter++ % 5 == 0) {
-      printf("\033[H");
-
-      printf("mean abs: %8d\n", (int)(mean_abs_smoothed * 100 / MAX_24BIT));
-      printf("bin max : %8d\n", fft_bins_max);
-
-      const int height = 10;
-      const int bins_to_show = FFT_BINS;
-
-      // Draw spectrum from top to bottom (higher magnitude at top)
-      for (int row = 0; row < height; row++) {
-        int threshold = (fft_bins_max / height) * (height - row); // Auto-scale to max
-
-        for (int bin = 4; bin < bins_to_show && bin < FFT_BINS; bin++) {
-          int magnitude = fft_bins_smoothed[bin];
-
-          if (magnitude > threshold) {
-            printf("#");
-          } else if (magnitude > threshold / 2) {
-            printf(".");
-          } else {
-            printf(" ");
-          }
-        }
-        printf("\n");
-      }
-    }
+#ifdef ENABLE_MIC_STREAM
+    mic_stream::send(mic_buffer);
+#endif
   }
 }
 
 static void read_mic() {
   ESP_ERROR_CHECK(
-      i2s_channel_read(mic_handle, mic_buffer.data(), sizeof(mic_buffer), nullptr, portMAX_DELAY));
+      i2s_channel_read(mic_handle, mic_buffer.data(), sizeof(mic_buffer),
+                       nullptr, portMAX_DELAY));
 
-  for (int i = 0; i < mic_buffer.size(); i++) {
-    mic_buffer[i] = mic_buffer[i] >> 8;
-    mic_buffer[i] *= settings::MIC_GAIN;
-    mic_buffer[i] = std::clamp(mic_buffer[i], MIN_24BIT, MAX_24BIT);
+  for (auto &s : mic_buffer) {
+    s = std::clamp((s >> 8) * settings::MIC_GAIN, MIN_24BIT, MAX_24BIT);
   }
+}
 
-  for (int i = 0; i < FFT_SIZE; i++) {
-    fft_data[i * 2] = static_cast<int16_t>(mic_buffer[i] >> 8);
+static void process_frame(std::span<const int32_t> samples) {
+  static int64_t last_log = 0;
+
+  // Prepare FFT input: 24-bit samples → int16, interleaved [re, im]
+  for (int i = 0; i < FRAME_SAMPLES; i++) {
+    fft_data[i * 2] = static_cast<int16_t>(samples[i] >> 8);
     fft_data[i * 2 + 1] = 0;
   }
 
-  dsps_fft2r_sc16(fft_data.data(), FFT_SIZE);
-  dsps_bit_rev_sc16(fft_data.data(), FFT_SIZE);
-  dsps_cplx2reC_sc16(fft_data.data(), FFT_SIZE);
+  // Integer FFT (in-place)
+  dsps_fft2r_sc16(fft_data.data(), FRAME_SAMPLES);
+  dsps_bit_rev_sc16(fft_data.data(), FRAME_SAMPLES);
+
+  // Compute log-spaced band energies from FFT magnitude bins
+  std::array<float, nn::NUM_BANDS> bands{};
+  for (int b = 0; b < nn::NUM_BANDS; b++) {
+    int sum = 0;
+    for (int bin = DRONE_MODEL_BAND_EDGES[b]; bin < DRONE_MODEL_BAND_EDGES[b + 1]; bin++) {
+      int re = fft_data[bin * 2];
+      int im = fft_data[bin * 2 + 1];
+      sum += std::abs(re) + std::abs(im); // fast magnitude approx
+    }
+    bands[b] = log1pf(static_cast<float>(sum));
+  }
+
+  // NN inference
+  float nn_prob = 0.0f;
+  if (nn::infer(bands, &nn_prob)) {
+    led::queue_notification({.r = 255, .g = 255, .b = 255}, 1);
+    ESP_LOGI(TAG, "DRONE (NN) prob=%.2f", nn_prob);
+  }
+
+  // Periodic debug logging
+  auto now = esp_timer_get_time();
+  if (now - last_log >= 1'000'000) {
+    ESP_LOGI(TAG, "nn=%.2f  bands: %.0f %.0f %.0f %.0f | %.0f %.0f %.0f %.0f | "
+             "%.0f %.0f %.0f %.0f | %.0f %.0f %.0f %.0f | %.0f %.0f %.0f %.0f",
+             nn_prob,
+             bands[0], bands[1], bands[2], bands[3],
+             bands[4], bands[5], bands[6], bands[7],
+             bands[8], bands[9], bands[10], bands[11],
+             bands[12], bands[13], bands[14], bands[15],
+             bands[16], bands[17], bands[18], bands[19]);
+    last_log = now;
+  }
 }
 
 static void init_mic() {

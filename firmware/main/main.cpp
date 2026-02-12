@@ -19,8 +19,11 @@
 
 #include "esp_wifi_types_generic.h"
 #include "led.hpp"
-#include "mic.hpp"
 #include "settings.hpp"
+
+#ifdef ENABLE_MIC
+#include "mic.hpp"
+#endif
 
 static void wifi_event_handler(void *arg, esp_event_base_t event_base, std::int32_t event_id,
                                void *event_data) {
@@ -100,8 +103,10 @@ extern "C" void app_main() {
       nullptr);
   raw_bind(ping_pcb, IP_ADDR_ANY);
 
-  xTaskCreate(led::task_main, "led", 4096, nullptr, 0, nullptr);
-  // xTaskCreate(mic::task_main, "mic", 4096, nullptr, 0, nullptr);
+  xTaskCreate(led::task_main, "led", 4096, nullptr, 5, nullptr);
+#ifdef ENABLE_MIC
+  xTaskCreate(mic::task_main, "mic", 8192, nullptr, 5, nullptr);
+#endif
 
   vTaskDelete(nullptr);
 }

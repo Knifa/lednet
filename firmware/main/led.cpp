@@ -87,8 +87,8 @@ void led::task_main(void *) {
 
   animation_solid.color = {.r = 255, .g = 128, .b = 0};
   animation_palette.palette = palettes::aurora;
-  animation_palette.period_ms = 5000;
-  animation_palette.scale = 3;
+  animation_palette.period_ms = 20000;
+  animation_palette.scale = 2;
 
   Animation &current_animation = animation_palette;
   current_animation.reset(frame_time);
