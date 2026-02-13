@@ -60,7 +60,6 @@ static led_strip_handle_t init_led_strip(void);
 static SolidAnimation animation_solid;
 static PaletteAnimation animation_palette;
 static NotificationAnimation animation_notification;
-
 struct NotificationData {
   Color color;
   int repeat;
