@@ -4,8 +4,6 @@
 
 #include <cmath>
 
-void SolidAnimation::update(const FrameTime &ft) { led::clear(this->color); };
-
 void NotificationAnimation::reset(const FrameTime &ft) {
   this->done = false;
   this->finish = ft.t + NotificationAnimation::DURATION;
@@ -32,6 +30,11 @@ void NotificationAnimation::update(const FrameTime &ft) {
 }
 
 void PaletteAnimation::update(const FrameTime &ft) {
+  if (palette.size == 1) {
+    led::clear(palette.stops[0].color);
+    return;
+  }
+
   int64_t period_us = period_ms * 1000;
 
   // Time offset scrolls through one full palette range per period

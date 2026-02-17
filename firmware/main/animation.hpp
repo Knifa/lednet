@@ -10,13 +10,6 @@ public:
   virtual void update(const FrameTime &ft) = 0;
 };
 
-class SolidAnimation : public Animation {
-public:
-  Color color;
-
-  void update(const FrameTime &ft) override;
-};
-
 class NotificationAnimation : public Animation {
 private:
   std::int64_t finish = 0;
@@ -35,8 +28,8 @@ public:
 class PaletteAnimation : public Animation {
 public:
   Palette palette = palettes::rainbow;
-  int period_ms = 5000; // Time for one full scroll cycle
-  int scale = 1;        // How many palette repeats across the strip
+  int period_ms = 30'000;
+  int scale = 1;
   bool reverse = false;
 
   void update(const FrameTime &ft) override;

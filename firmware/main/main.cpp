@@ -5,21 +5,20 @@
 #include <freertos/task.h>
 
 #include <esp_log.h>
+#include <esp_mac.h>
 #include <esp_timer.h>
 #include <esp_wifi.h>
 #include <esp_wifi_types.h>
+#include <esp_wifi_types_generic.h>
+#include <nvs_flash.h>
 
 #include <lwip/icmp.h>
 #include <lwip/ip.h>
 #include <lwip/raw.h>
 
-#include <nvs_flash.h>
-
-#include <esp_mac.h>
-
-#include "esp_wifi_types_generic.h"
 #include "led.hpp"
 #include "settings.hpp"
+#include "web.hpp"
 
 #ifdef ENABLE_MIC
 #include "mic.hpp"
@@ -102,6 +101,8 @@ extern "C" void app_main() {
       },
       nullptr);
   raw_bind(ping_pcb, IP_ADDR_ANY);
+
+  web::init();
 
   xTaskCreate(led::task_main, "led", 4096, nullptr, 5, nullptr);
 #ifdef ENABLE_MIC

@@ -1,9 +1,3 @@
-#include "led.hpp"
-#include "animation.hpp"
-#include "palette.hpp"
-#include "settings.hpp"
-#include "utils.hpp"
-
 #include <algorithm>
 #include <array>
 #include <cstdint>
@@ -18,6 +12,12 @@
 #include <esp_log.h>
 #include <esp_timer.h>
 #include <led_strip.h>
+
+#include "animation.hpp"
+#include "led.hpp"
+#include "palette.hpp"
+#include "settings.hpp"
+#include "utils.hpp"
 
 constexpr auto *TAG = "led";
 
@@ -57,7 +57,6 @@ static std::array<Color, led::LED_COUNT> pixels;
 
 static led_strip_handle_t init_led_strip(void);
 
-static SolidAnimation animation_solid;
 static PaletteAnimation animation_palette;
 static NotificationAnimation animation_notification;
 struct NotificationData {
@@ -65,7 +64,8 @@ struct NotificationData {
   int repeat;
 };
 
-static std::optional<NotificationData> pending_notification = std::nullopt;
+static std::optional<NotificationData> pending_notification;
+static std::optional<led::PaletteConfig> pending_palette;
 static std::mutex notification_mutex;
 
 enum class LedState { ANIMATING, FADE_OUT, NOTIFYING, FADE_IN };
@@ -83,11 +83,6 @@ void led::task_main(void *) {
   FrameTime frame_time;
   auto tick_start = esp_timer_get_time();
   auto tick_last = tick_start;
-
-  animation_solid.color = {.r = 255, .g = 128, .b = 0};
-  animation_palette.palette = palettes::aurora;
-  animation_palette.period_ms = 20000;
-  animation_palette.scale = 2;
 
   Animation &current_animation = animation_palette;
   current_animation.reset(frame_time);
@@ -108,9 +103,16 @@ void led::task_main(void *) {
       master_brightness = 255;
 
       std::lock_guard lock(notification_mutex);
+      if (pending_palette) {
+        animation_palette.palette = pending_palette->palette;
+        animation_palette.period_ms = pending_palette->speed_ms;
+        animation_palette.scale = pending_palette->scale;
+        animation_palette.reverse = pending_palette->reverse;
+        pending_palette.reset();
+      }
       if (pending_notification) {
         current_notification = *pending_notification;
-        pending_notification = std::nullopt;
+        pending_notification.reset();
         animation_notification.color = current_notification.color;
         state = LedState::FADE_OUT;
         fade_start = frame_time.t;
@@ -166,6 +168,7 @@ void led::task_main(void *) {
       ESP_ERROR_CHECK(led_strip_set_pixel(strip, i, r, g, b));
     }
     ESP_ERROR_CHECK(led_strip_refresh(strip));
+
     xTaskDelayUntil(&last_wake, LED_TICKRATE);
   }
 }
@@ -198,15 +201,26 @@ void led::queue_notification(Color c, int repeat) {
   pending_notification = {.color = c, .repeat = repeat};
 }
 
+void led::set_palette(const PaletteConfig &cfg) {
+  std::lock_guard lock(notification_mutex);
+  pending_palette = cfg;
+}
+
+led::PaletteConfig led::get_palette() {
+  std::lock_guard lock(notification_mutex);
+  return {
+      .palette = animation_palette.palette,
+      .speed_ms = animation_palette.period_ms,
+      .scale = animation_palette.scale,
+      .reverse = animation_palette.reverse,
+  };
+}
+
 void led::set_pixel(int i, int r, int g, int b) {
   if (i < 0 || i >= LED_COUNT)
     return;
 
-  pixels[i] = {
-      (uint8_t) r,
-      (uint8_t) g,
-      (uint8_t) b
-  };
+  pixels[i] = {(uint8_t)r, (uint8_t)g, (uint8_t)b};
 }
 
 void led::set_pixel(int i, Color c) { led::set_pixel(i, c.r, c.g, c.b); }

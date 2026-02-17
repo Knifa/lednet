@@ -55,12 +55,11 @@ void mic_stream::send(std::span<const int32_t> samples) {
   sockaddr_in sender{};
   socklen_t sender_len = sizeof(sender);
   char buf[1];
-  auto n = recvfrom(sock, buf, sizeof(buf), 0,
-                    reinterpret_cast<sockaddr *>(&sender), &sender_len);
+  auto n = recvfrom(sock, buf, sizeof(buf), 0, reinterpret_cast<sockaddr *>(&sender), &sender_len);
   if (n >= 0) {
     active_client = sender;
-    ESP_LOGI(TAG, "client connected from %s:%d",
-             inet_ntoa(sender.sin_addr), ntohs(sender.sin_port));
+    ESP_LOGI(TAG, "client connected from %s:%d", inet_ntoa(sender.sin_addr),
+             ntohs(sender.sin_port));
   }
 
   if (!active_client)

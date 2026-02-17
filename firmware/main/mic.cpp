@@ -43,8 +43,7 @@ void mic::task_main(void *) {
 
 static void read_mic() {
   ESP_ERROR_CHECK(
-      i2s_channel_read(mic_handle, mic_buffer.data(), sizeof(mic_buffer),
-                       nullptr, portMAX_DELAY));
+      i2s_channel_read(mic_handle, mic_buffer.data(), sizeof(mic_buffer), nullptr, portMAX_DELAY));
 
   for (auto &s : mic_buffer) {
     s = std::clamp((s >> 8) * settings::MIC_GAIN, MIN_24BIT, MAX_24BIT);
