@@ -5,7 +5,7 @@
 #include <array>
 #include <cstdint>
 
-inline constexpr std::size_t PALETTE_MAX_STOPS = 8;
+inline constexpr std::size_t PALETTE_MAX_STOPS = 16;
 inline constexpr int PALETTE_RANGE = 65536;
 
 class Palette {

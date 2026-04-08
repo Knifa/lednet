@@ -114,7 +114,7 @@ static esp_err_t handle_set_palette(httpd_req_t *req) {
   if (colors && cJSON_IsArray(colors)) {
     int n = cJSON_GetArraySize(colors);
     if (n < 1 || n > (int)PALETTE_MAX_STOPS)
-      return send_error(req, 400, "palette must have 1-8 colors");
+      return send_error(req, 400, "palette must have 1-16 colors");
     for (int i = 0; i < n; i++) {
       auto *rgb = cJSON_GetArrayItem(colors, i);
       if (!cJSON_IsArray(rgb) || cJSON_GetArraySize(rgb) != 3)
