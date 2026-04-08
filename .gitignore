@@ -41,3 +41,5 @@ fp-info-cache
 
 # Exported fab files.
 **/output
+
+.history
