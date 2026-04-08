@@ -13,6 +13,7 @@ struct PaletteConfig {
   int speed_ms;
   int scale;
   bool reverse;
+  int phase;
 };
 
 void task_main(void *);

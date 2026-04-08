@@ -13,6 +13,7 @@ public:
   struct Stop {
     std::uint16_t pos;
     Color color;
+    std::uint8_t blend = 255; // 0=hard step, 255=fully smooth
   };
 
   constexpr Palette() = default;
@@ -72,6 +73,16 @@ public:
       offset += PALETTE_RANGE;
 
     int t = (offset * 255) / dist;
+
+    int blend = stops[lo].blend;
+    if (blend == 0)
+      return stops[lo].color;
+    if (blend < 255) {
+      int threshold = 255 - blend;
+      if (t <= threshold)
+        return stops[lo].color;
+      t = (t - threshold) * 255 / blend;
+    }
 
     return lerp_color_hsv(stops[lo].color, stops[hi].color, t);
   }

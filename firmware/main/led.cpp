@@ -108,6 +108,7 @@ void led::task_main(void *) {
         animation_palette.period_ms = pending_palette->speed_ms;
         animation_palette.scale = pending_palette->scale;
         animation_palette.reverse = pending_palette->reverse;
+        animation_palette.phase = pending_palette->phase;
         pending_palette.reset();
       }
       if (pending_notification) {
@@ -213,6 +214,7 @@ led::PaletteConfig led::get_palette() {
       .speed_ms = animation_palette.period_ms,
       .scale = animation_palette.scale,
       .reverse = animation_palette.reverse,
+      .phase = animation_palette.phase,
   };
 }
 

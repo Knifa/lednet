@@ -35,15 +35,16 @@ void PaletteAnimation::update(const FrameTime &ft) {
     return;
   }
 
-  int64_t period_us = period_ms * 1000;
-
-  // Time offset scrolls through one full palette range per period
-  int time_offset = ((ft.t % period_us) * PALETTE_RANGE) / period_us;
-  if (reverse)
-    time_offset = PALETTE_RANGE - time_offset;
+  int time_offset = 0;
+  if (period_ms > 0) {
+    int64_t period_us = period_ms * 1000;
+    time_offset = ((ft.t % period_us) * PALETTE_RANGE) / period_us;
+    if (reverse)
+      time_offset = PALETTE_RANGE - time_offset;
+  }
 
   for (int i = 0; i < led::LED_COUNT; i++) {
-    int pos = (i * PALETTE_RANGE * scale) / led::LED_COUNT + time_offset;
+    int pos = (i * PALETTE_RANGE * scale) / led::LED_COUNT + time_offset + phase;
     led::set_pixel(i, palette.sample(pos));
   }
 }

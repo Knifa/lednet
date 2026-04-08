@@ -31,6 +31,7 @@ public:
   int period_ms = 30'000;
   int scale = 1;
   bool reverse = false;
+  int phase = 0; // spatial offset in [0, PALETTE_RANGE)
 
   void update(const FrameTime &ft) override;
 };
